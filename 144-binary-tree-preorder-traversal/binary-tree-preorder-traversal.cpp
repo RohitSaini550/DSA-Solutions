@@ -12,15 +12,25 @@
 class Solution {
 public:
     vector<int> preorderTraversal(TreeNode* root) {
+        stack<TreeNode*>stk;
+        TreeNode* node = root;
         vector<int>v;
-        if(root == NULL) return {};
-        
-        v.push_back(root -> val);
-        vector <int> left = preorderTraversal(root -> left);
-        v.insert(v.end() ,left.begin() , left.end());
-        // v.push_back(root -> val);
-        vector<int> right = preorderTraversal(root -> right);
-        v.insert(v.end() , right.begin() , right.end());
+
+        while(true){
+            if(node != NULL){
+                v.push_back(node -> val);
+                stk.push(node);
+                node = node -> left;
+            }
+            else{
+                if(stk.empty() ) break;
+                node = stk.top();
+                stk.pop();
+                node = node -> right;
+                // stk.push(node);
+            }
+        }
         return v;
+
     }
 };
