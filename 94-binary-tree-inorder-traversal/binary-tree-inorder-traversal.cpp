@@ -12,14 +12,23 @@
 class Solution {
 public:
     vector<int> inorderTraversal(TreeNode* root) {
-        vector<int>v;
-        if(root == NULL) return {};
-            
-        vector <int> left = inorderTraversal(root -> left );
-        v.insert(v.end() ,left.begin() , left.end());
-        v.push_back(root -> val);
-        vector<int> right = inorderTraversal(root -> right);
-        v.insert(v.end() , right.begin() , right.end());
+        stack<TreeNode*> stk;
+        vector<int> v;
+        TreeNode* node = root;
+        while(true){
+            if(node != NULL){
+                stk.push(node);
+                node = node -> left;
+            }
+            else{
+                if(stk.empty()) break;
+                node = stk.top();
+                v.push_back(node -> val);
+                stk.pop();
+                node = node -> right;
+            }
+        }
         return v;
+
     }
 };
