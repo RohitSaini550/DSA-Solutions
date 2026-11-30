@@ -16,21 +16,14 @@ public:
         if(root == NULL ) return 0;
 
         int LeftHeight = height(root -> left);
+        if(LeftHeight == -1) return -1;
         int RightHeight = height(root -> right);
+        if(RightHeight == -1) return -1;
 
+        if(abs(LeftHeight - RightHeight) > 1) return -1;
         return 1 + max(LeftHeight , RightHeight);
     }
     bool isBalanced(TreeNode* root) {
-        if(root == NULL) return true;
-       
-            int LH = height(root -> left);
-            int RH = height(root -> right);
-            
-            if(abs(LH - RH) > 1) return false;
-
-            bool l=  isBalanced( root -> left);
-            bool r = isBalanced( root -> right);
-        if(!l || !r) return false;
-        return true;
+        return height(root) != -1;
     }
 };
