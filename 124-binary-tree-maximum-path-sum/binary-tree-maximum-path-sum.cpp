@@ -18,7 +18,7 @@ public:
         int Rsum = maxSum(root -> right , maxi);
         maxi = max(maxi , max(0,Lsum) + max(0,Rsum) + root -> val);
 
-        return max(0 , root -> val + max(Lsum , Rsum)); 
+        return root -> val + max(0,max(Lsum , Rsum)); 
     }
     int maxPathSum(TreeNode* root) {
         if(root == NULL) return 0;
