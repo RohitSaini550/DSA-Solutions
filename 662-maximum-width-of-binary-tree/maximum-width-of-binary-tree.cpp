@@ -26,7 +26,7 @@ public:
         long long levelFirst = q.front().second;
         for(int i = 0; i < size; i++){
             TreeNode* node = q.front().first;
-            long long idx = q.front().second - levelFirst;
+            long long idx = q.front().second - levelFirst; // to make starting idx = 0
             if(i == 0){
                 firstIdx = idx;
             }
