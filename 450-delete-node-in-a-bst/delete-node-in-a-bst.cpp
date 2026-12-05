@@ -35,16 +35,16 @@ public:
                 return nullptr;
             }
 
-            if(root -> left == NULL ){
-                return root->right;
+            if(node -> left == NULL ){
+                return node->right;
             }
-            else if(root -> right == NULL){
-                return root -> left;
+            else if(node -> right == NULL){
+                return node -> left;
             }
 
-            TreeNode* IS = inorderSucc(root -> right);
-            root -> val = IS -> val;
-            root -> right = deleteNode(root -> right , IS -> val);
+            TreeNode* IS = inorderSucc(node -> right);
+            node -> val = IS -> val;
+            node -> right = deleteNode(node -> right , IS -> val);
         }
         return root;
     }
