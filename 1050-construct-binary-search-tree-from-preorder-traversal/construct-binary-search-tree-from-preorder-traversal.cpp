@@ -11,25 +11,30 @@
  */
 class Solution {
 public:
-    TreeNode* insert(TreeNode* root , int value){
-        if(root == NULL) return new TreeNode(value);
+    TreeNode* buildTree(vector<int> & pre , int prestart, int preend , vector<int> & in , int instart , int inend , map<int, int> & mpp){
+        if(prestart > preend || instart > inend ) return NULL;
 
-        if(root -> val > value){
-            root -> left = insert(root -> left ,  value);
-        }
-        if(root -> val < value){
-            root -> right = insert(root -> right ,  value);
-        }
+        TreeNode* root = new TreeNode(pre[prestart]);
+
+        int inroot = mpp[root -> val];
+        int numsleft = inroot - instart;
+
+        root -> left  = buildTree(pre ,prestart + 1 ,prestart + numsleft , in ,instart ,inroot - 1 ,mpp);
+        root -> right = buildTree(pre ,prestart + numsleft + 1 ,preend   , in ,inroot + 1 ,inend , mpp);
+
         return root;
     }
     TreeNode* bstFromPreorder(vector<int>& preorder) {
-        int n = preorder.size();
-        if(n == 0) return NULL;
+        vector<int> inorder = preorder;
+        sort(inorder.begin() , inorder.end());
 
-        TreeNode* root = NULL; 
-        for(int i = 0; i < n; i++){
-            root = insert(root , preorder[i]);
-        } 
+        map<int, int> mpp;
+        for(int i = 0; i < inorder.size() ; i++){
+            mpp[inorder[i]] = i ;
+        }
+
+        TreeNode* root = buildTree(preorder , 0, preorder.size() - 1 , inorder , 0 , inorder.size() - 1 , mpp);
+
         return root;
     }
 };
