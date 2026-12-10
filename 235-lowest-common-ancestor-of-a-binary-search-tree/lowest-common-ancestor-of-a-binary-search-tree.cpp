@@ -11,13 +11,15 @@
 class Solution {
 public:
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        if (root == nullptr || root == p || root == q) return root;
+        if (root == nullptr ) return root;
 
-        TreeNode* L = lowestCommonAncestor(root -> left , p , q);
-        TreeNode* R = lowestCommonAncestor(root -> right , p , q);
-
-        if(L == NULL) return R;
-        else if (R == NULL) return L;
-        else return root;
+        int curr = root -> val;
+        if(curr < p-> val && curr < q->val){
+            return lowestCommonAncestor(root -> right , p , q);
+        }
+        if(curr > p-> val && curr > q->val){
+            return lowestCommonAncestor(root -> left , p , q);
+        }
+        return root;
     }
 };
