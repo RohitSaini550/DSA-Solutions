@@ -11,30 +11,19 @@
  */
 class Solution {
 public:
-    TreeNode* buildTree(vector<int> & pre , int prestart, int preend , vector<int> & in , int instart , int inend , map<int, int> & mpp){
-        if(prestart > preend || instart > inend ) return NULL;
+    TreeNode* buildTree(vector<int> & pre , int & i , int bound) {
+        if(i == pre.size() || pre[i] > bound) return NULL;
 
-        TreeNode* root = new TreeNode(pre[prestart]);
-
-        int inroot = mpp[root -> val];
-        int numsleft = inroot - instart;
-
-        root -> left  = buildTree(pre ,prestart + 1 ,prestart + numsleft , in ,instart ,inroot - 1 ,mpp);
-        root -> right = buildTree(pre ,prestart + numsleft + 1 ,preend   , in ,inroot + 1 ,inend , mpp);
-
+        TreeNode* root = new TreeNode(pre[i]);
+        i++;
+        root -> left = buildTree(pre , i , root -> val);
+        root -> right = buildTree(pre , i , bound);
         return root;
     }
+    
     TreeNode* bstFromPreorder(vector<int>& preorder) {
-        vector<int> inorder = preorder;
-        sort(inorder.begin() , inorder.end());
+        int i = 0;
+        return buildTree(preorder , i ,INT_MAX);
 
-        map<int, int> mpp;
-        for(int i = 0; i < inorder.size() ; i++){
-            mpp[inorder[i]] = i ;
-        }
-
-        TreeNode* root = buildTree(preorder , 0, preorder.size() - 1 , inorder , 0 , inorder.size() - 1 , mpp);
-
-        return root;
     }
 };
