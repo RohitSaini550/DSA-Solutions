@@ -9,28 +9,21 @@
  */
 class Solution {
 public:
-    bool find(TreeNode* root , TreeNode* key , vector<TreeNode*>&v){
-        if(root == NULL ) return false;
+    TreeNode* findLCA(TreeNode* root , TreeNode* p , TreeNode* q){
+        if(root == NULL || root == p || root == q) return root;
+        // if(root -> left == NULL && root -> right == NULL) return NULL;
         
-        v.push_back(root);
-            
-        if(root == key) return true;
-        if(find(root -> left , key , v) || find(root -> right , key , v)) return true;
-        
-        v.pop_back();
-        return false;
+
+            TreeNode * left = findLCA(root -> left , p, q);
+            TreeNode* right = findLCA(root -> right , p , q);
+            if(left == NULL) return right;
+            else if(right == NULL) return left;
+            else return root;
     }
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        if (root == nullptr || root == p || root == q)
-            return root;
-        vector<TreeNode*>v1;
-        vector<TreeNode*>v2;
-        if(!find(root , p , v1) || !find(root , q , v2)) return NULL;
+        if (root == nullptr || root == p || root == q) return root;
         
-        TreeNode* ans = NULL;
-        for(int i= 0; i < v1.size() && i < v2.size() && v1[i] == v2[i] ; i++){
-            ans = v1[i];
-        }
-        return ans;
+        TreeNode* node = findLCA(root , p , q);
+        return node;
     }
 };
