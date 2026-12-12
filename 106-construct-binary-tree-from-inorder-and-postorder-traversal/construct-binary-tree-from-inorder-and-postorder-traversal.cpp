@@ -12,26 +12,30 @@
 class Solution {
 public:
     int postend;
-    TreeNode* build(vector<int>& in, vector<int>& post , int instart , int inend){
+    map<int, int> inorderidx;
+    TreeNode* build( vector<int>& post , int instart , int inend){
         if(instart > inend) return NULL;
 
         int rootval = post[postend];
         postend--;
         TreeNode* root = new TreeNode(rootval);
 
-        int rootidx = instart;
-        while(in[rootidx] != rootval){
-            rootidx++;
-        }
+        int rootidx = inorderidx[rootval];
+        // while(in[rootidx] != rootval){
+        //     rootidx++;
+        // }
 
-        root -> right = build(in , post , rootidx + 1 , inend);
-        root -> left = build(in, post , instart , rootidx - 1);
+        root -> right = build(post , rootidx + 1 , inend);
+        root -> left = build(post , instart , rootidx - 1);
         return root;
     }
     TreeNode* buildTree(vector<int>& in, vector<int>& post) {
         postend = post.size() -1;
 
-        TreeNode* root = build(in , post , 0 , in.size() - 1);
+        for(int i = 0; i < in.size(); i++){
+            inorderidx[in[i]] = i;
+        }
+        TreeNode* root = build( post , 0 , in.size() - 1);
         return root;
     }
 };
