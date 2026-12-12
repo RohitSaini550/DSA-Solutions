@@ -11,14 +11,20 @@
  */
 class Solution {
 public:
-    TreeNode* prev = nullptr;
     void flatten(TreeNode* root) {
         if(root == NULL) return;
+        stack<TreeNode* > stk;
 
-        flatten(root -> right);
-        flatten(root -> left);
-        root -> right = prev;
-        root -> left = NULL;
-        prev = root;
+        stk.push(root);
+        while(!stk.empty()){
+            TreeNode* curr = stk.top();
+            stk.pop();
+            if(curr -> right != NULL) stk.push(curr-> right);
+            if(curr -> left != NULL) stk.push(curr-> left);
+            if(!stk.empty()){
+                curr -> right = stk.top();
+                curr -> left = NULL;
+            }
+        }
     }
 };
