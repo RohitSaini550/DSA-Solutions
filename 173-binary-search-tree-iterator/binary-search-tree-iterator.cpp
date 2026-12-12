@@ -14,11 +14,12 @@ class BSTIterator {
 public:
     stack<TreeNode*>s;
     BSTIterator(TreeNode* root) {
-        s.push(root);
-        while(root -> left != NULL){
-            s.push(root -> left);
-            root = root -> left;
-        }
+        // s.push(root);
+        // while(root -> left != NULL){
+        //     s.push(root -> left);
+        //     root = root -> left;
+        // }
+        pushleft(root);
 
     }
     
