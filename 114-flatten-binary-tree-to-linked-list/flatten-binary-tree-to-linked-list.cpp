@@ -11,27 +11,14 @@
  */
 class Solution {
 public:
-    void preorder(TreeNode* root  , vector<TreeNode*>& v){
-        if(root == NULL) return;
-        v.push_back(root);
-        preorder(root -> left , v);
-        preorder(root -> right , v);
-    }
+    TreeNode* prev = nullptr;
     void flatten(TreeNode* root) {
-        if(root == NULL) return ;
-        vector<TreeNode*> v;
-        preorder(root , v);
-        
-        root = v[0];
-        TreeNode* temp = root;
-        int i = 1;
-        while(i < v.size()){
-            TreeNode* node = v[i];
-            temp -> left = NULL;
-            temp -> right = node;
-            temp = node;
-            i++;
-        }
+        if(root == NULL) return;
 
+        flatten(root -> right);
+        flatten(root -> left);
+        root -> right = prev;
+        root -> left = NULL;
+        prev = root;
     }
 };
