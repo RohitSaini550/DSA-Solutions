@@ -9,32 +9,36 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-int i = 0;
-vector<int>v;
+
 class BSTIterator {
 public:
-    void inorder(TreeNode* root , vector<int>&v){
-        if(root == NULL) return;
-
-        inorder(root -> left , v);
-        v.push_back(root -> val);
-        inorder(root -> right , v);
-    }
-
+    stack<TreeNode*>s;
     BSTIterator(TreeNode* root) {
-        inorder(root , v);
-        int n = v.size();
+        s.push(root);
+        while(root -> left != NULL){
+            s.push(root -> left);
+            root = root -> left;
+        }
 
     }
     
+    void pushleft(TreeNode* root){
+        while(root != NULL){
+            s.push(root);
+            root = root -> left;
+        }
+    }
     int next() {
-        int ans =  v[i];
-        i++;
-        return ans;
+        TreeNode* node = s.top();
+        s.pop();
+        if(node -> right != NULL){
+            pushleft(node -> right);
+        }
+        return node -> val;
     }
     
     bool hasNext() {
-        if(i < v.size()) return true;
+        if(!s.empty()) return true;
         else return false;
     }
 };
