@@ -13,18 +13,17 @@ class Solution {
 public:
     void flatten(TreeNode* root) {
         if(root == NULL) return;
-        stack<TreeNode* > stk;
-
-        stk.push(root);
-        while(!stk.empty()){
-            TreeNode* curr = stk.top();
-            stk.pop();
-            if(curr -> right != NULL) stk.push(curr-> right);
-            if(curr -> left != NULL) stk.push(curr-> left);
-            if(!stk.empty()){
-                curr -> right = stk.top();
+        TreeNode* curr = root;
+        TreeNode* prev;
+        while(curr != NULL){
+            if(curr -> left != NULL){
+                prev = curr -> left;
+                while(prev -> right != NULL) prev = prev -> right;
+                prev -> right = curr -> right;
+                curr -> right = curr -> left; 
                 curr -> left = NULL;
             }
+            curr = curr -> right;
         }
     }
 };
