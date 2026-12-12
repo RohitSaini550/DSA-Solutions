@@ -12,34 +12,33 @@
 class Solution {
 public:
     int prestart = 0;
-    TreeNode* build(vector<int>& pre , vector<int>&in , int instart , int inend){
+    map<int, int> inorderidx;
+    TreeNode* build(vector<int>& pre, int instart , int inend){
         if(instart > inend) return NULL;
 
         int rootvalue = pre[prestart];
         TreeNode* root = new TreeNode(rootvalue);
         prestart++;
 
-        int rootidx = instart;
-        while(in[rootidx] != rootvalue){
-            rootidx++;
-        }
+        // int rootidx = instart;
+        // while(in[rootidx] != rootvalue){
+        //     rootidx++;
+        // }
+        int rootidx = inorderidx[rootvalue];
 
-        root -> left = build(pre , in, instart , rootidx-1);
-        root -> right = build(pre , in, rootidx + 1 ,inend );
+        root -> left = build(pre , instart , rootidx - 1);
+        root -> right = build(pre , rootidx + 1 ,inend );
         return root;
     }
     TreeNode* buildTree(vector<int>& pre, vector<int>& in) {
-        // if(pre == NULL) return NULL;
-
-        int n = in.size();
-        int p = pre.size();
-        // int prestart = 0;
-        // int preend = p - 1;
+       
         int instart = 0;
-        int inend = n - 1;
+        int inend = in.size() - 1;
+        for(int i = 0; i < in.size(); i++){
+            inorderidx[in[i]] = i;
+        }
 
-        // TreeNode* root = pre[0];
-        TreeNode* node = build(pre , in , instart , inend);
+        TreeNode* node = build(pre , instart , inend);
         return node;
     }
 };
