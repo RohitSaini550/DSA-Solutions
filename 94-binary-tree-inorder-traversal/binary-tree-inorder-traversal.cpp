@@ -12,23 +12,32 @@
 class Solution {
 public:
     vector<int> inorderTraversal(TreeNode* root) {
-        stack<TreeNode*> stk;
-        vector<int> v;
-        TreeNode* node = root;
-        while(true){
-            if(node != NULL){
-                stk.push(node);
-                node = node -> left;
+       // Morris traversal
+       TreeNode* curr = root;
+        vector<int>in;
+       while(curr != NULL){
+        if(curr -> left == NULL){
+            in.push_back(curr -> val);
+            curr = curr -> right;
+        }
+        else{
+            TreeNode* prev = curr -> left;
+            while(prev -> right && prev -> right != curr){
+                prev = prev -> right;
+            }
+
+            if(prev -> right == NULL){
+                prev -> right = curr;
+                curr = curr -> left;
             }
             else{
-                if(stk.empty()) break;
-                node = stk.top();
-                v.push_back(node -> val);
-                stk.pop();
-                node = node -> right;
+                in.push_back(curr -> val);
+                // curr = curr -> right;
+                prev -> right = NULL;
+                curr = curr -> right;
             }
         }
-        return v;
-
+       }
+       return in;
     }
 };
