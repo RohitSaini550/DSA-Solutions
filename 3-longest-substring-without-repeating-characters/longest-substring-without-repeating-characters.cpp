@@ -19,18 +19,18 @@ public:
         
         int i = 0; 
        
-        set<char> st;
+        int arr[256] = {0};
 
         // st.insert(s[i]);
         
         for (int j = 0; j < n; j++){
-            while(st.find(s[j]) != st.end()){
+            while(arr[s[j]] == 1){
                 
-                st.erase(s[i]);
+                arr[s[i]] = 0;
                 i++;
                 // maxlength = max(1 , maxlength);
             }
-            st.insert(s[j]);
+            arr[s[j]] = 1;
             maxlength = max(maxlength , j - i + 1);
         }
         return maxlength;
