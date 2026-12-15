@@ -2,23 +2,15 @@ class Solution {
 public:
     int findKthLargest(vector<int>& nums, int k) {
         int n = nums.size();
-        sort(nums.begin() , nums.end());
+        priority_queue<int, vector<int> , greater<int>> minheap;
 
-        int ans = -1;
-        int cnt = 0;
-
-        for(int i = n-1; i >= 0;i--){
-            cnt++;
-            if(cnt == k){
-                ans = nums[i];
-                break;
+        for(auto it : nums){
+            minheap.push(it);
+            if(minheap.size() > k){
+                minheap.pop();
             }
-            // else{
-            //     if(nums[i] == nums[i + 1]){
-            //         i++;
-            //     }
-            // }
         }
-        return ans;
+            return minheap.top();
+       
     }
 };
