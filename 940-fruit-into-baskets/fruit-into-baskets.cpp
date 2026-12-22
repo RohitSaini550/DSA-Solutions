@@ -5,7 +5,7 @@ public:
         if(n == 0) return 0;
         
         int maxi = 0;
-        map<int, int>mpp;
+        unordered_map<int, int>mpp;
         int left = 0;
         int right = 0;
         while(left < n && right < n){
