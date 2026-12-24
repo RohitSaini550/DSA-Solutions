@@ -15,6 +15,7 @@ public:
     void generate(vector<string>& ans , string &curr , int opencnt , int closecnt , int lastpos){
         if(curr.size() == lastpos){
             ans.push_back(curr);
+            return;
         }
 
         if(opencnt < lastpos / 2){
